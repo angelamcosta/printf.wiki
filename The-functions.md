@@ -46,4 +46,6 @@ In the ft_printf functions we use variadic arguments to reiceve a list of **n** 
 
 So we declare a variable of va_list type and name it `arg` and then initialize it by using the macro `va_start(arg, s)`. We use those arguments in `va_start()` because, according to the manual:
 
-> The argument last is the name of the last argument before the variable argument list, that is, the last argument of which the calling function knows the type.
+> `void va_start(va_list ap, last);` The argument last is the name of the last argument before the variable argument list, that is, the last argument of which the calling function knows the type.
+
+So in the prototype, `ap` is the _va_list_ `arg` and `last` is the last argument before the variable argument list `s`.
