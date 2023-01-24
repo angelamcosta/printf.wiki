@@ -102,4 +102,25 @@ The call printf function will reiceve as arguments the `char s` that corresponds
 * u -> unsigned decimal integer
 * p -> pointer address
 
-After printing the argument, we will return an integer that totals the value of printed characters. In the main printf function we will add that returned value to a char counter. 
+After printing the argument, we will return an integer that totals the value of printed characters. In the main printf function we will add that returned value to a char counter. To print the arguments (except the flag is `c`, if so we just use the `write` function and return 1) we will use one of the following functions:
+
+## ft_printf_s
+
+```c
+static int	ft_printf_s(char *s)
+{
+	int	i;
+
+	if (!s)
+		return (ft_printf_s("(null)"));
+	i = 0;
+	while (s[i])
+	{
+		write(1, &s[i], 1);
+		i++;
+	}
+	return (i);
+}
+```
+
+The `ft_printf_s` function prints a string and returns it's length **if** the `char *s` is different from null. If `*s` is null, the function prints `(null)` ans returns `6` as the length.
