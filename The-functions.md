@@ -123,4 +123,48 @@ static int	ft_printf_s(char *s)
 }
 ```
 
-The `ft_printf_s` function prints a string and returns it's length **if** the `char *s` is different from null. If `*s` is null, the function prints `(null)` ans returns `6` as the length.
+The `ft_printf_s` function prints a string and returns it's length **_if_** the `char *s` is different from null. If `*s` is null, the function prints `(null)` ans returns `6` as the length.
+
+## ft_putnbr_base
+
+```c
+static int	ft_putnbr_base(long long int n, char *base, int i)
+{
+	int	c;
+
+	c = 0;
+	if (n < 0)
+	{
+		c += ft_printf_s("-");
+		n = -n;
+	}
+	if (n / i > 0)
+		c += ft_putnbr_base(n / i, base, i);
+	write(1, &base[n % i], 1);
+	c++;
+	return (c);
+}
+```
+
+The `ft_putnbr_base` function prints a number in the base `char *base` and returns it's length. I've used it to print all numbers (except for the pointers address)'.
+
+## ft_printf_p
+
+```c
+static int	ft_printf_p(unsigned long n, char *base, int i, int flag)
+{
+	int				c;
+
+	c = 0;
+	if (!n && flag == 0)
+		return (ft_printf_s("(nil)"));
+	if (flag == 0)
+		c += ft_printf_s("0x");
+	if (n / i > 0)
+		c += ft_printf_p(n / i, base, i, ++flag);
+	write(1, &base[n % i], 1);
+	c++;
+	return (c);
+}
+```
+The `ft_printf_p` prints a pointer's address and returns it's length **_if_** the `unsigned long n` is different from 0. If `n` is 0, the function prints `(nil)` ans returns `5` as the length.
