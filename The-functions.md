@@ -11,6 +11,8 @@ int		ft_printf(const char *s, ...);
 
 ## ft_prinft
 
+_**The ft_printf has an int return type and it returns the total of characters printed.**_
+
 ```c
 int	ft_printf(const char *s, ...)
 {
@@ -91,10 +93,13 @@ static	int	ft_call_print(char s, va_list arg)
 
 Meaning that, according to the manual, va_arg(va_list ap, type) will always call the next argument on the va_list, and you must specify it's type. You will know the type according to the flag that was passed.
 
-The call printf function will reiceve as arguments the `char s` that corresponds to the conversion and the `va_list arg`. It also has a counter `i` that starts in 1 (the minimum chars you will print). Depending on which flag we receive, we will do one of the following:
+The call printf function will reiceve as arguments the `char s` that corresponds to the conversion and the `va_list arg`. It also has a counter `i` that starts in 1 (the minimum chars you will print). Depending on which flag we receive, we will print one of the following:
 
-* c (char)
- Will print the next argument on the va_list and return the counter (1).
-* s (string/char *)
- Will print the next argument on the va_list of type char * and modify the value of i to the lenght of the string printed.
-* d || i (signed decimal integer)
+* c -> char
+* s -> string/char *
+* d || i -> signed decimal integer
+* x || X -> unsigned hexadecimal integer (X is for capital letters)
+* u -> unsigned decimal integer
+* p -> pointer address
+
+After printing the argument, we will return an integer that totals the value of printed characters. In the main printf function we will add that returned value to a char counter. 
