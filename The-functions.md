@@ -44,8 +44,57 @@ In the ft_printf functions we use variadic arguments to reiceve a list of **n** 
 > The called function must declare an object of type va_list which is used by the macros va_start(), va_arg(), and va_end().
 > The va_start() macro initializes ap for subsequent use by va_arg() and va_end(), and must be called first. 
 
-So we declare a variable of va_list type and name it `arg` and then initialize it by using the macro `va_start(arg, s)`. We use those arguments in `va_start()` because, according to the manual:
+We declare a variable of va_list type and name it `arg` and then initialize it by using the macro `va_start(arg, s)`. We use those arguments in `va_start()` because, according to the manual:
 
 > `void va_start(va_list ap, last);` The argument last is the name of the last argument before the variable argument list, that is, the last argument of which the calling function knows the type.
 
-So in the prototype, `ap` is the _va_list_ `arg` and `last` is the last argument before the variable argument list `s`.
+In the prototype of _va_start_, `ap` is the _va_list_ `arg` and `last` is the last argument before the variable argument list `s`.
+
+Now, we iterate through the char pointer `s` and print the characters while they are different from `%`. A `%` means that the following character is one of these conversions: `cspdiuxX%`. To handle the conversions, i've created the following function:
+
+## ft_call_print
+
+```c
+static	int	ft_call_print(char s, va_list arg)
+{
+	int	i;
+	int	j;
+
+	i = 1;
+	if (s == 'c')
+	{
+		j = va_arg(arg, int);
+		write(1, &j, 1);
+	}
+	else if (s == 's')
+		i = ft_printf_s(va_arg(arg, char *));
+	else if (s == 'd' || s == 'i')
+		i = ft_putnbr_base(va_arg(arg, int), "0123456789", 10);
+	else if (s == '%')
+		write(1, "%%", 1);
+	else if (s == 'x')
+		i = ft_putnbr_base(va_arg(arg, unsigned int), "0123456789abcdef", 16);
+	else if (s == 'X')
+		i = ft_putnbr_base(va_arg(arg, unsigned int), "0123456789ABCDEF", 16);
+	else if (s == 'u')
+		i = ft_putnbr_base(va_arg(arg, unsigned int), "0123456789", 10);
+	else if (s == 'p')
+		i = ft_printf_p(va_arg(arg, long int), "0123456789abcdef", 16, 0);
+	return (i);
+}
+```
+
+### **NOTE**
+* va_arg(va_list ap, type);
+
+> The va_arg() macro expands to an expression that has the type and value of the next argument in the call. The argument ap is the va_list ap initialized by va_start(). Each call to va_arg() modifies ap so that the next call returns the next argument. The argument type is a type name specified so that the type of a pointer to an object that has the specified type can be obtained simply by adding a * to type.
+
+Meaning that, according to the manual, va_arg(va_list ap, type) will always call the next argument on the va_list, and you must specify it's type. You will know the type according to the flag that was passed.
+
+The call printf function will reiceve as arguments the `char s` that corresponds to the conversion and the `va_list arg`. It also has a counter `i` that starts in 1 (the minimum chars you will print). Depending on which flag we receive, we will do one of the following:
+
+* c (char)
+ Will print the next argument on the va_list and return the counter (1).
+* s (string/char *)
+ Will print the next argument on the va_list of type char * and modify the value of i to the lenght of the string printed.
+* d || i (signed decimal integer)
