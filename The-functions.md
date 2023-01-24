@@ -1,4 +1,5 @@
 # Introduction
+
 To recreate the printf function I've used the help of a few other functions, namely:
 
 ```c
@@ -8,6 +9,19 @@ static int	ft_printf_s(char *s);
 static int	ft_call_print(char s, va_list arg);
 int		ft_printf(const char *s, ...);
 ```
+
+# Table of Contents
+
+- [Introduction](#introduction)
+- [The functions](#the-functions)
+  - [ft_prinft](#ft_prinft)
+  - [ft_call_print](#ft_call_print)
+    - [NOTE](#note)
+  - [ft_printf_s](#ft_printf_s)
+  - [ft_putnbr_base](#ft_putnbr_base)
+  - [ft_printf_p](#ft_printf_p)
+
+# The functions
 
 ## ft_prinft
 
