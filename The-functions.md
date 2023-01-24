@@ -9,7 +9,7 @@ static int	ft_call_print(char s, va_list arg);
 int		ft_printf(const char *s, ...);
 ```
 
-## The ft_prinft function
+## ft_prinft
 
 ```c
 int	ft_printf(const char *s, ...)
